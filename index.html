@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Pelanggan</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f0f0f0;
+      padding:20px;
+    }
+    h2{
+      text-align:center;
+    }
+    .container{
+      background:#fff;
+      padding:20px;
+      border-radius:10px;
+      max-width:900px;
+      margin:auto;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+    input{
+      padding:8px;
+      margin:5px;
+      width: calc(33% - 20px);
+    }
+    button{
+      padding:10px 15px;
+      margin:5px;
+      cursor:pointer;
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top:20px;
+    }
+    table, th, td{
+      border:1px solid #ccc;
+    }
+    th, td{
+      padding:10px;
+      text-align:left;
+    }
+    .delete-btn{
+      background:red;
+      color:white;
+      border:none;
+      padding:6px 10px;
+      border-radius:4px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Daftar Pelanggan</h2>
+
+  <div>
+    <input type="text" id="nama" placeholder="Nama Pelanggan" />
+    <input type="text" id="nowa" placeholder="No WA Pelanggan" />
+    <input type="date" id="exp" placeholder="Tanggal Exp Website" />
+    <input type="date" id="order" placeholder="Tanggal Orderan" />
+    <input type="text" id="barang" placeholder="Nama Barang" />
+    <input type="text" id="link" placeholder="Link Website Pelanggan" />
+    <input type="number" id="nominal" placeholder="Nominal Pembayaran" />
+    <label><input type="checkbox" id="status" /> Lunas?</label>
+     placeholder="Link Website Pelanggan" />
+
+    <button onclick="addData()" style="background:green;color:white;border:none;">Tambah</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>No WA</th>
+        <th>Exp</th>
+        <th>Order</th>
+        <th>Barang</th>
+        <th>Link</th>
+        <th>Nominal</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="tabelPelanggan"></tbody>
+  </table>
+</div>
+
+<script>
+  function addData(){
+    let nama = document.getElementById("nama").value;
+    let nowa = document.getElementById("nowa").value;
+    let exp = document.getElementById("exp").value;
+    let order = document.getElementById("order").value;
+    let barang = document.getElementById("barang").value;
+    let link = document.getElementById("link").value;
+    let nominal = document.getElementById("nominal").value;
+    let status = document.getElementById("status").checked ? "Lunas" : "DP";
+
+    if(!nama || !nowa){
+      alert("Nama dan No WA wajib diisi!");
+      return;
+    }
+
+    let table = document.getElementById("tabelPelanggan");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = nama;
+    row.insertCell(1).innerText = nowa;
+    row.insertCell(2).innerText = exp;
+    row.insertCell(3).innerText = order;
+    row.insertCell(4).innerText = barang;
+    row.insertCell(5).innerText = link;
+    row.insertCell(6).innerText = nominal;
+    row.insertCell(7).innerText = status;
+
+    let deleteCell = row.insertCell(8);
+    deleteCell.innerHTML = `<button class='delete-btn' onclick='deleteRow(this)'>Delete</button>`;
+
+    document.getElementById("nama").value = "";
+    document.getElementById("nowa").value = "";
+    document.getElementById("exp").value = "";
+    document.getElementById("order").value = "";
+    document.getElementById("barang").value = "";
+    document.getElementById("link").value = "";
+    document.getElementById("nominal").value = "";
+    document.getElementById("status").checked = false;
+  }
+
+  function deleteRow(button){
+    let row = button.parentNode.parentNode;
+    row.remove();
+  }
+</script>
+
+</body>
+</html>
